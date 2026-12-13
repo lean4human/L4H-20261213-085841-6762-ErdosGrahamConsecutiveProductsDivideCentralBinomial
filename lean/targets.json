@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-085841-6762-ErdosGrahamConsecutiveProductsDivideCentralBinomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7bf467f5794d5382821f40d8f32c33477cbc47f1747416580e0f3ad4d2cfa3a7",
+      "source": {
+        "revision": "7d8b0ea608f965e177ed6ff262cd5f8e9e3c58c0",
+        "path": "README.md",
+        "sha256": "31e581e4513765ad4da0388ce31d763fc9088cba2ba2373e46d2f2bf082ecf42",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, printed p. 76, final displayed question. The accompanying remark continues at the top of p. 77.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Carl Pomerance proved results for individual offsets and for products above the index. Kevin Ford and Sergei Konyagin determined the positive density for divisibility by fixed powers of the index. Ralf Stephan created the OEIS witness entry, with later extensions by several contributors. Justin Dehorty formalized the small-prime barrier. The Formal Conjectures Authors formalized the question."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $k$, is there an integer $n>k$ such that the product of the $k+1$ consecutive integers ending at $n$ divides the central binomial coefficient?\n\n\\[\n\\prod_{i=0}^{k}(n-i)\\mid\\binom{2n}{n}.\n\\]",
+          "title": "Erdős–Graham’s question on consecutive products dividing central binomial coefficients (E396)",
+          "value": "The formal statement asks for one index at each length where the entire product divides the coefficient, with all multiplicities of shared prime factors included."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$，是否存在整数 $n>k$，使以 $n$ 结尾的 $k+1$ 个连续整数之积整除中心二项式系数？\n\n\\[\n\\prod_{i=0}^{k}(n-i)\\mid\\binom{2n}{n}.\n\\]",
+          "title": "Erdős–Graham 关于连续整数连乘积整除中心二项式系数的问题（E396）",
+          "value": "形式化明确要求每个长度都存在一个下标，使整个连乘积整除中心二项式系数。同一素因子在多个因子中出现时，计入其总重数。"
+        }
+      }
+    }
+  }
 }
