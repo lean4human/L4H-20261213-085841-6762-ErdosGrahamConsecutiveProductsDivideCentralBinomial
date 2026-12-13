@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 k 从零增至一时，乘积从一个因子增加为两个因子。",
+      "clause": "length-quantifier",
+      "conclusion": "全称肯定需要对每个 k 给出至少一个合格的终点见证。",
+      "definitions": "k 是从终点 n 向下所取的最大偏移，实际因子数为 k+1。",
+      "dependencies": "原文 for every k 对应自然数全称量词。降阶乘第二个参数把偏移上界变为项数。",
+      "hypotheses": "k 的类型已经提供非负条件，每个 k 使用相同的整除判据。",
+      "nonvacuity": "对任何给定上界 K，取 k=K+1 仍须满足目标所含的存在要求。",
+      "quantifiers": "最外层全称量词遍历全部自然数 k，包含任意大的偏移上界。",
+      "scope_and_credit": "这是 Erdős 与 Graham 第 76 页所问的全称范围。OEIS 属于有限区间的计算进展。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 n 对偏移上界 k 合格，则删去最小端的若干项后，它也可作更短长度的见证。",
+      "clause": "dependent-witness",
+      "conclusion": "找到一个合格的 n 即满足该 k 的存在要求，无需判定有多少个。",
+      "definitions": "n 同时是连续区间的末端，以及被除的中心二项式系数的下标。",
+      "dependencies": "依赖顺序由 ∀ k 后面的 ∃ n 给出，同一 n 用于降阶乘和 centralBinom 调用。",
+      "hypotheses": "候选 n 必须适用于该 k 的完整区间，区间里的各项共享这个 n。",
+      "nonvacuity": "每个有限 n 都只能承担 k<n 的条款，因而同一个 n 无法作为所有 k 的见证。",
+      "quantifiers": "存在量词位于全称量词之内，选定 k 后才要求有合格的 n。",
+      "scope_and_credit": "原文要求某个终点。A375077 进一步记录所列范围内的最小终点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=k 时末项为零。n=k+1 时末项为一。正性边界精确落在两者之间。",
+      "clause": "positive-block",
+      "conclusion": "删去所有 n≤k 的候选仍保留同样的见证集合，故可在文字中写出 n>k。",
+      "definitions": "自然数减法在零处截断，若 i=n，则降阶乘内对应的 n−i 恰为零。",
+      "dependencies": "Mathlib 的 descFactorial_eq_zero_iff_lt 与 centralBinom_pos 直接支持该边界推导。",
+      "hypotheses": "中心二项式系数始终为正。零乘任意自然数仍为零。",
+      "nonvacuity": "n=0 时即使 k=0，右侧仍等于 1，因此减法截断无法产生平凡见证。",
+      "quantifiers": "对固定 k 和每个可能的见证 n，整除关系本身推出 k<n。",
+      "scope_and_credit": "n>k 是印本公式在通常自然数下标下蕴含的限制，已在本次冻结双语题面明确写出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 k=2 时左侧是 n(n−1)(n−2)，三项都计入积。",
+      "clause": "descending-product",
+      "conclusion": "Lean 左侧包含从 n 至 n−k 的完整连乘积，各项的顺序可用乘法交换律调换。",
+      "definitions": "自然数降阶乘按递推逐次乘入 n−i，所以参数 k+1 对应恰好 k+1 个因子。",
+      "dependencies": "只需降阶乘的递推、乘法结合交换律和自然数减法在 i≤n 时的普通解释。",
+      "hypotheses": "在有效见证下每个 i≤k<n，故减法逐项给出普通正整数。",
+      "nonvacuity": "长度参数最小为一，所以公式始终至少包含终点 n 这个因子。",
+      "quantifiers": "乘积内部的偏移 i 依次取 0、1，直到 k，含两个端点。",
+      "scope_and_credit": "逐项对应书中的 n−i。Pomerance 关于 n+i 的连乘积属于方向不同的相关研究。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时系数为 1，n=1 时系数为 2，这两个值也符合组合计数定义。",
+      "clause": "central-binomial",
+      "conclusion": "整除的被除数正是印本的中心二项式系数，顶端用 2n，底端用 n。",
+      "definitions": "Nat.centralBinom n 定义为 Nat.choose 在参数 2n、n 上的值。",
+      "dependencies": "Mathlib 的 centralBinom 经由 Nat.choose 实现该计数，底端 n 恰为顶端 2n 的一半。",
+      "hypotheses": "在自然数中总有 n≤2n，因此存在从 2n 个对象中选择 n 个的方法。",
+      "nonvacuity": "正的组合计数要求整除式具有正商，所以零除数永远无法通过。",
+      "quantifiers": "右侧对每个候选 n 取同一下标的系数，k 只改变所要求的除数。",
+      "scope_and_credit": "书中的卡特兰数说明为相邻的 n+1 提供背景。原问中使用的被除数仍是该中心二项式系数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只要区间含两个偶数，除数的二进指数就累计两个数各自的二进指数。",
+      "clause": "product-divisibility",
+      "conclusion": "若一个素数出现在多个块内因子，它的指数在除数中相加，因此必须一次承担全部重数。",
+      "definitions": "自然数整除号表示右侧等于左侧与某个自然数的乘积。左侧由全部因子相乘所得。",
+      "dependencies": "自然数整除在正整数上可由素因数分解判定，Lean 直接使用其整除谓词表达关系。",
+      "hypotheses": "n>k 使左侧为正，加上右侧恒正，可用正整数的素因数指数比较。",
+      "nonvacuity": "例如 k=1、n=3 时 3×2 无法整除 20，说明正区间本身不足以满足关系。",
+      "quantifiers": "在选定 k 和 n 后，每个素数都须满足除数总指数不超过被除数指数。",
+      "scope_and_credit": "Pomerance 的单个向后偏移定理和 Ford、Konyagin 的下标固定次幂密度定理各自只控制特定除数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空积在 Mathlib 中是长度零。零偏移仍对应长度一，且 n=0 给出零除数。",
+      "clause": "zero-offset",
+      "conclusion": "n=1 是直接见证，因为长度一的乘积为 1，并且被除数为 2。",
+      "definitions": "降阶乘的长度为 0+1，此时值为 n，所以该实例询问 n 是否整除 2n 选 n。",
+      "dependencies": "由 descFactorial 的零项与后继递推、自然数通常的整除和 2 选 1 的值可核对。",
+      "hypotheses": "在零偏移下，唯一因子须严格为正，这把候选端点限制为 n≥1。",
+      "nonvacuity": "零偏移可以当场验证。即使原文的 k 按正整数惯例理解，加入这个实例也保持全称问题的真假。",
+      "quantifiers": "k=0 是外层自然数量词的一个实例，仍只要求存在一个 n。",
+      "scope_and_credit": "原作者在题后专门讨论下标本身整除系数的情形。Ford 与 Konyagin 的指数一结果还给出其正渐近密度。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd1f9d50f53ec5c66efe15b4cc8300100b38d2d2652b20e1c223c9376e0fe686",
+  "repository": "lean4human/L4H-20261213-085841-6762-ErdosGrahamConsecutiveProductsDivideCentralBinomial",
+  "reviewer_operation": "site-review-VWrf9cqy3QU3Qk3b93_F8sp55lkS2gdDhGL6W8PrucQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 与 Graham 的 1980 年合著，第 8 节印本第 76 页（PDF 第 72 页）末尾问 “Can one show that for every k there is an n so that”，接下来的式子从 i=0 乘到 i=k，分子是 2n，下标是 n，整除号从整个乘积指向该二项式系数。题后的说明从第 76 页续至第 77 页开头。第 77 页随后提出的两组中心二项式系数乘积是否有有限多组等式解，是 E397。合著作者是这个提问的有据署名，1980 年是所引原文的年份。原问没有给出一般解答，故 form 和 targetRegistration.kind 均为 open-question。 [原文第 76 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=72)\n\n对每个非负 k，Lean 的降阶乘含 k+1 项，中心二项式系数在所有自然数 n 上恒正。如果 n≤k，i=n 的因子为零，零不能整除该系数。若 n>k，各次自然数减法都等于通常的整数减法，且自然数整除与正整数的通常整除一致。由此每个方向都可用同一个见证，显式写出 n>k 的双语题面与冻结目标等价。若将原文的 k 惯例读作正整数，加入的 k=0 由 n=1 直接成立。 [Mathlib 降阶乘](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/Data/Nat/Factorial/Basic.lean#L307) · [Mathlib 中心二项式系数](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/Data/Nat/Choose/Central.lean#L32)\n\n管理详情的 open-as-of 引文准确沿用第 396 条 informal_status 的日期 2025-08-31。该记录另有 formalized=yes，表示已有形式化陈述。2026-12-13 的题页留存仍与开放登记一致，列有讨论、形式陈述和零条证明声明。固定的 Formal Conjectures 原件第 32 至 38 行把它标为开放问题，声明正文为 sorry。The Formal Conjectures Authors 的归功对应命题形式化。 [固定数据库记录](https://github.com/teorth/erdosproblems/blob/94ee21c86da70595f52f97b8e50eab170d969d01/data/problems.yaml#L7458-L7472) · [E396](https://www.erdosproblems.com/396) · [固定形式陈述](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/396.lean#L32-L38)\n\nCarl Pomerance 2015 年定理 3 对每个固定偏移 k 证明有无限多个 n 使单因子 n−k 整除同下标的中心二项式系数。第 6 节式 (5) 则给固定长度向前乘积的密度一结果。其 2026 年 A47 定理 1 将向前连乘积的密度一结果扩大到对数长度，定理 2 处理将该向前乘积除以长度阶乘后得到的二项式除数。平移向前乘积的末端会改变中心二项式系数的下标。该文提到的 Sothanaphan 论文解决的是 E728。Kevin Ford 与 Sergei Konyagin 的定理 1 及第 5 节给出每个固定正指数 ℓ 的 n^ℓ 整除中心二项式系数的正渐近密度，涵盖单因子情形的密度问题。 [Pomerance 2015](https://math.dartmouth.edu/~carlp/amm2015.pdf#page=5) · [Pomerance 2026](https://math.colgate.edu/~integers/aa47/aa47.pdf#page=1) · [E728 解答](https://arxiv.org/abs/2601.07421v4) · [Ford 与 Konyagin](https://doi.org/10.1090/tran/8183)\n\nRalf Stephan 于 2024 年创建 A375077。扩充记录署名 Chai Wah Wu、Max Alekseyev、Sharvil Kesarwani 和 Justin Dehorty。所列 k=1 至 16 的下标逐一通过见证检查。对每个乘积中的素数，把所有因子的指数相加，与 Legendre 阶乘差得到的系数指数比较，并以进位计数交叉核对。本次有限计算核对表中每一项的整除性。Dehorty 的固定声明 small_prime_barrier 表明，一个已有见证的因子在素数 q≥2k+1 下必须通过相应估值检验。该条件供有限搜索筛选使用。以上后续引用保留为背景或形式化陈述引用，管理详情没有将它们标为 written-proof 或 prior-solution。 [OEIS 作者及扩充记录](https://oeis.org/A375077) · [Dehorty 的定理](https://github.com/jdehorty/erdos396/blob/ff2ca6020b8e8fc0c2a2154e79dd2e606ea6dd5d/formal/SmallPrimeBarrier/Main.lean#L191-L220)\n\n冻结 README 的双语题面及假设逐字段等于同版管理详情。指定 KaTeX 0.19.1 在严格模式下成功渲染英文和中文各 10 处公式，每种语言各有 9 处行内式和 1 处独立式。独立式的 MathML 保留了上下限、整除号与二项式堆叠。数学对应性依据原文、定义与冻结字节作静态审阅。",
+  "source_digest": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59",
+  "target_id": "proposition"
+}

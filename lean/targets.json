@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7bf467f5794d5382821f40d8f32c33477cbc47f1747416580e0f3ad4d2cfa3a7",
-      "source": {
-        "revision": "0066ed1d0470d3954624eab1a175de53196379d0",
-        "path": "README.md",
-        "sha256": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 8, printed p. 76, final displayed question. The accompanying remark continues at the top of p. 77.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Carl Pomerance proved results for individual offsets and for products above the index. Kevin Ford and Sergei Konyagin determined the positive density for divisibility by fixed powers of the index. Ralf Stephan created the OEIS witness entry, with later extensions by several contributors. Justin Dehorty formalized the small-prime barrier. The Formal Conjectures Authors formalized the question."
-      },
       "reading": {
         "en": {
           "statement": "For every nonnegative integer $k$, is there an integer $n>k$ such that the product of the $k+1$ consecutive integers ending at $n$ divides the central binomial coefficient?\n\n\\[\n\\prod_{i=0}^{k}(n-i)\\mid\\binom{2n}{n}.\n\\]",
@@ -36,7 +23,44 @@
           "title": "Erdős–Graham 关于连续整数连乘积整除中心二项式系数的问题（E396）",
           "value": "形式化明确要求每个长度都存在一个下标，使整个连乘积整除中心二项式系数。同一素因子在多个因子中出现时，计入其总重数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k=0 时除数为 n，n=1 给出见证。n=k 时末项为零，n<k 时乘积同样含 i=n 的零项，n=0 时被除数仍为 1。n=k+1 时末项恰为 1。",
+        "correspondence": {
+          "conclusion": "见证必须使整个连乘积整除同一个下标的中心二项式系数。各素数在乘积中的总指数均须由该系数覆盖。",
+          "correspondence": "从题面取 n，正区间上自然数减法和整数减法一致，因此得到 Lean 整除式。从 Lean 见证取 n，若 n≤k 则 i=n 给出零因子，和被除数恒正矛盾，因此得到题面见证。",
+          "definitions": "Nat.descFactorial n (k+1) 依次乘入 n、n−1，直至 n−k。Nat.centralBinom n 选取 2n 个元素中的 n 个。整除表示被除数是除数与某个自然数的乘积。",
+          "hypotheses": "k≥0 固定后选 n。n>k 确保整个段中的数为正。冻结 Lean 通过零除数与正被除数不相容蕴含该限制。",
+          "reviewer": "site-review-VWrf9cqy3QU3Qk3b93_F8sp55lkS2gdDhGL6W8PrucQ",
+          "scope": "仅审核 E396 对每个长度是否存在见证的提问。印本第 77 页的乘积等式问题是 E397。最小见证、渐近密度、向前积和 E728 的阶乘整除各有自己的断言。",
+          "source_statement": "1980 年合著第 8 节印本第 76 页末尾询问，每个 k 是否有一个 n，使从 i=0 到 i=k 的 n−i 连乘积整除 2n 选 n。"
+        },
+        "dependencies": "静态对照冻结 Lean 与 Formal Conjectures 固定声明，采用 Mathlib 的降阶乘定义及中心二项式系数定义和正性。文献与有限见证用于核对研究状态和归功，命题解释本身只需这些算术定义。",
+        "domains": "k 和偏移 i 为非负整数，i 取闭区间 0 至 k。题面整数 n 由 n>k 限定为正整数。Lean 在自然数中表达乘积、二项式系数和整除。",
+        "evidence": {
+          "audit_sha256": "e289389e2d72d8cc13b44344f75607b0c62234b7fef99744c165467ecd6cd6c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd1f9d50f53ec5c66efe15b4cc8300100b38d2d2652b20e1c223c9376e0fe686"
+        },
+        "nonvacuity": "k=1 可取 n=2，因为 2×1 整除 6。有限见证只覆盖各自的长度。对任一固定 n 取 k=n，左侧都为零，因此全称目标必须允许 n 随 k 选取。",
+        "preparer": "site-publication-0066ed1d0470d3954624eab1a175de53196379d0",
+        "reviewer": "site-review-VWrf9cqy3QU3Qk3b93_F8sp55lkS2gdDhGL6W8PrucQ",
+        "source_sha256": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59",
+        "target_digest": "7bf467f5794d5382821f40d8f32c33477cbc47f1747416580e0f3ad4d2cfa3a7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, printed p. 76, final displayed question. The accompanying remark continues at the top of p. 77.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Carl Pomerance proved results for individual offsets and for products above the index. Kevin Ford and Sergei Konyagin determined the positive density for divisibility by fixed powers of the index. Ralf Stephan created the OEIS witness entry, with later extensions by several contributors. Justin Dehorty formalized the small-prime barrier. The Formal Conjectures Authors formalized the question.",
+        "revision": "0066ed1d0470d3954624eab1a175de53196379d0",
+        "sha256": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59"
+      },
+      "state": "ready",
+      "target_digest": "7bf467f5794d5382821f40d8f32c33477cbc47f1747416580e0f3ad4d2cfa3a7"
     }
   }
 }
