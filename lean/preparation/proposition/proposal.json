@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $k$",
+      "id": "length-quantifier",
+      "lean_fragment": "∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "整数 $n$ 可依赖于 $k$。",
+      "id": "dependent-witness",
+      "lean_fragment": "∀ k : ℕ, ∃ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $n>k$ makes every factor positive.",
+      "id": "positive-block",
+      "lean_fragment": "∃ n : ℕ, Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the product of the $k+1$ consecutive integers ending at $n$",
+      "id": "descending-product",
+      "lean_fragment": "Nat.descFactorial n (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "整除中心二项式系数？",
+      "id": "central-binomial",
+      "lean_fragment": "Nat.centralBinom n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{i=0}^{k}(n-i)\\mid\\binom{2n}{n}.",
+      "id": "product-divisibility",
+      "lean_fragment": "Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $k=0$ 时，乘积只有因子 $n$。",
+      "id": "zero-offset",
+      "lean_fragment": "∀ k : ℕ, ∃ n : ℕ, Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0066ed1d0470d3954624eab1a175de53196379d0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition gives each block length its own possible index and requires divisibility by the full product. A prime shared by several factors contributes its full multiplicity across those factors.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question. Carl Pomerance studied fixed backward offsets and forward products. Kevin Ford and Sergei Konyagin found the positive densities for divisibility by fixed powers of the index. Ralf Stephan started the witness table, which later contributors extended. Justin Dehorty formalized a necessary condition for witnesses. The Formal Conjectures Authors formalized the question.",
+      "motivation": "The integrality of the Catalan numbers explains why the integer just above the index divides every central binomial coefficient. Erdős and Graham ask whether a descending block of any prescribed length can divide the central binomial coefficient at its endpoint.",
+      "statement": "For every nonnegative integer $k$, is there an integer $n>k$ such that the product of the $k+1$ consecutive integers ending at $n$ divides the central binomial coefficient?\n\n\\[\n\\prod_{i=0}^{k}(n-i)\\mid\\binom{2n}{n}.\n\\]",
+      "title": "Erdős–Graham’s question on consecutive products dividing central binomial coefficients (E396)"
+    },
+    "zh": {
+      "contribution": "Lean 命题允许每个长度有自己的见证下标，并要求整个连乘积整除。同一素数若出现在多个因子中，按这些因子中的指数之和计入。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 提出原问。Carl Pomerance 研究了固定的单个向后偏移和向前连乘积。Kevin Ford 与 Sergei Konyagin 确立了下标固定次幂整除时的正渐近密度。Ralf Stephan 创建见证表，后由多位贡献者扩充。Justin Dehorty 形式化了见证的必要条件，Formal Conjectures Authors 形式化了原问。",
+      "motivation": "卡特兰数的整数性说明，中心二项式系数总能被比下标大一的整数整除。Erdős 与 Graham 追问，从下标本身向下能否取任意指定长度的一段连续整数，使整个连乘积整除该系数。",
+      "statement": "对每个非负整数 $k$，是否存在整数 $n>k$，使以 $n$ 结尾的 $k+1$ 个连续整数之积整除中心二项式系数？\n\n\\[\n\\prod_{i=0}^{k}(n-i)\\mid\\binom{2n}{n}.\n\\]",
+      "title": "Erdős–Graham 关于连续整数连乘积整除中心二项式系数的问题（E396）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085841-6762-ErdosGrahamConsecutiveProductsDivideCentralBinomial",
+  "review_scope": {
+    "boundary_cases": "k=0 时除数为 n，n=1 给出见证。n=k 时末项为零，n<k 时乘积同样含 i=n 的零项，n=0 时被除数仍为 1。n=k+1 时末项恰为 1。",
+    "correspondence": {
+      "conclusion": "见证必须使整个连乘积整除同一个下标的中心二项式系数。各素数在乘积中的总指数均须由该系数覆盖。",
+      "correspondence": "从题面取 n，正区间上自然数减法和整数减法一致，因此得到 Lean 整除式。从 Lean 见证取 n，若 n≤k 则 i=n 给出零因子，和被除数恒正矛盾，因此得到题面见证。",
+      "definitions": "Nat.descFactorial n (k+1) 依次乘入 n、n−1，直至 n−k。Nat.centralBinom n 选取 2n 个元素中的 n 个。整除表示被除数是除数与某个自然数的乘积。",
+      "hypotheses": "k≥0 固定后选 n。n>k 确保整个段中的数为正。冻结 Lean 通过零除数与正被除数不相容蕴含该限制。",
+      "reviewer": "site-review-VWrf9cqy3QU3Qk3b93_F8sp55lkS2gdDhGL6W8PrucQ",
+      "scope": "仅审核 E396 对每个长度是否存在见证的提问。印本第 77 页的乘积等式问题是 E397。最小见证、渐近密度、向前积和 E728 的阶乘整除各有自己的断言。",
+      "source_statement": "1980 年合著第 8 节印本第 76 页末尾询问，每个 k 是否有一个 n，使从 i=0 到 i=k 的 n−i 连乘积整除 2n 选 n。"
+    },
+    "dependencies": "静态对照冻结 Lean 与 Formal Conjectures 固定声明，采用 Mathlib 的降阶乘定义及中心二项式系数定义和正性。文献与有限见证用于核对研究状态和归功，命题解释本身只需这些算术定义。",
+    "domains": "k 和偏移 i 为非负整数，i 取闭区间 0 至 k。题面整数 n 由 n>k 限定为正整数。Lean 在自然数中表达乘积、二项式系数和整除。",
+    "nonvacuity": "k=1 可取 n=2，因为 2×1 整除 6。有限见证只覆盖各自的长度。对任一固定 n 取 k=n，左侧都为零，因此全称目标必须允许 n 随 k 选取。",
+    "preparer": "site-publication-0066ed1d0470d3954624eab1a175de53196379d0",
+    "reviewer": "site-review-VWrf9cqy3QU3Qk3b93_F8sp55lkS2gdDhGL6W8PrucQ",
+    "source_sha256": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59",
+    "target_digest": "7bf467f5794d5382821f40d8f32c33477cbc47f1747416580e0f3ad4d2cfa3a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 8, printed p. 76, final displayed question. The accompanying remark continues at the top of p. 77.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Carl Pomerance proved results for individual offsets and for products above the index. Kevin Ford and Sergei Konyagin determined the positive density for divisibility by fixed powers of the index. Ralf Stephan created the OEIS witness entry, with later extensions by several contributors. Justin Dehorty formalized the small-prime barrier. The Formal Conjectures Authors formalized the question.",
+    "revision": "0066ed1d0470d3954624eab1a175de53196379d0",
+    "sha256": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59"
+  },
+  "source_digest": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59",
+  "sources": {
+    "README.md": {
+      "sha256": "ea2ba99927e7b2394dd605a96da135e3dba79a757e8e216c7d4bf6e51c859b59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, ∃ n : ℕ, Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n\n)\n",
+    "state": "preparing",
+    "target_digest": "7bf467f5794d5382821f40d8f32c33477cbc47f1747416580e0f3ad4d2cfa3a7"
+  },
+  "target_id": "proposition"
+}
