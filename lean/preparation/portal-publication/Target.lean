@@ -1,0 +1,5 @@
+import Mathlib
+
+def wishpool_target_prop : Prop := (
+∀ k : ℕ, ∃ n : ℕ, Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n
+)
